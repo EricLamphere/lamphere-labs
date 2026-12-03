@@ -633,7 +633,7 @@
       <div class="feature">
         <span class="num">01</span>
         <h3>Interactive DAG</h3>
-        <p>Dependency graph with live status badges, dbt selector syntax (+model, tag:x), and real-time updates while models run. Multi-select to run, build, or test a whole slice at once.</p>
+        <p>Dependency graph with live status badges and real-time updates while models run. Filter with a dbt selector that matches dbt ls exactly (+model, tag:x, --exclude, --selector), then search model and column names, undocumented ones included. Multi-select to run, build, or test a whole slice at once.</p>
       </div>
       <div class="feature">
         <span class="num">02</span>
@@ -780,7 +780,7 @@
         <span class="plan-name">Base</span>
         <div class="plan-price">Free <small>forever</small></div>
         <ul>
-          <li>Full interactive DAG &amp; run/build/test</li>
+          <li>Full interactive DAG &amp; run/build/test, with an exact dbt selector bar and fuzzy model &amp; column search (undocumented columns included)</li>
           <li>Running-status bubble — what's running (a dbt command, the init pipeline, a compile or docs generation) on every page, with progress, the end of the log, Open and Cancel</li>
           <li>File explorer, SQL editor, terminal</li>
           <li>Git source control</li>
@@ -805,8 +805,8 @@
           <li>Live sync — dbt runs and git changes made outside the app show up without a reload</li>
           <li>Automatic updates — the app tells you when a new version is out, shows what's new, and updates and restarts in one click</li>
           <li>Command palette (⌘K) — jump to any page or model, or run any dbt command</li>
-          <li>Search across projects — find a model, source or column in any project and jump straight to it</li>
-          <li>DAG exports — the DAG exactly as you've filtered it, as an interactive HTML page with the app's filters and model lineage tracing, or as SVG / PNG</li>
+          <li>Search across projects, or within one from its home page — find a model, source or column (documented or not) and jump straight to it</li>
+          <li>DAG exports — the DAG exactly as you've filtered it, as an interactive HTML page with the app's selector, search and filters and model lineage tracing, or as SVG / PNG</li>
         </ul>
         <a class="btn btn-secondary" href="https://github.com/EricLamphere/wickd/releases/latest/download/wickd_aarch64.dmg">Download</a>
       </div>
@@ -816,7 +816,7 @@
         <ul>
           <li>Everything in Base</li>
           <li><span><strong>Wicky, the local AI assistant</strong> — ask questions about your models and your data, explain failing runs and tests, generate docs and data tests you review before saving, and draft metric notes about flagged periods, on a model that runs on your machine. No API key, nothing sent to the cloud. <a class="hero-link" href="#wicky">More about Wicky</a></span></li>
-          <li>Column-level lineage tracing across the DAG, derived from compiled SQL — no yml docs required, and included in interactive DAG exports</li>
+          <li>Column-level lineage tracing across the DAG, derived from compiled SQL — no yml docs required, and included in interactive DAG exports; models the docs catalog doesn't cover yet still show their undocumented columns</li>
           <li>Column-level impact analysis — only the columns, models &amp; tests a change reaches, including through filters and joins</li>
           <li>Contract checks — before you merge, the columns your changes remove, rename or retype and everything that still uses them (models, tests, exposures, semantic models, metrics, dashboards and monitors), plus models that no longer match their enforced contract</li>
           <li>Smallest safe build — narrow a slim build to the downstream models that actually read a column you changed, using column-level lineage</li>
