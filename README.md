@@ -9,10 +9,11 @@ index.html              Homepage
 tools/wickd/            wickd product page (lampherelabs.com/tools/wickd)
 assets/img/             Images used across pages
 assets/js/track.js      Click tracking script, included on every page
+assets/js/wickd-stats.js  wickd page's "Downloads & GitHub stars" charts (reads stats.json from the wickd repo's `stats` branch, written daily by its stats-snapshot workflow)
 functions/api/click.js  Cloudflare Pages Function that stores clicks (POST /api/click)
 db/schema.sql           Click tracking database table
 docs/                   Documentation
-tests/                  Tests for the click tracking code
+tests/                  Tests for the click tracking and wickd stats code
 _redirects              Cloudflare Pages redirects (old dbt-ui URLs → /tools/wickd)
 ```
 

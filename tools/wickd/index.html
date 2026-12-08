@@ -243,6 +243,61 @@
     color: var(--ink-faint);
   }
 
+  /* ---- downloads & stars (assets/js/wickd-stats.js; hidden until stats.json loads) ---- */
+  .stats {
+    max-width: 680px;
+    margin: 16px auto 0;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    color: var(--ink-faint);
+  }
+  .stats > summary {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    list-style: none;
+    padding: 4px 10px;
+    border-radius: 999px;
+    user-select: none;
+  }
+  .stats > summary::-webkit-details-marker { display: none; }
+  .stats > summary::after { content: '▾'; transition: transform 0.15s ease; }
+  .stats[open] > summary::after { transform: rotate(180deg); }
+  .stats > summary:hover { color: var(--ink-dim); background: var(--line-soft); }
+  .stat-cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 12px;
+    text-align: left;
+  }
+  .stat-card {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 14px 16px 10px;
+  }
+  .stat-card .stat-label { font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; }
+  .stat-card .stat-total {
+    display: block;
+    margin: 4px 0 10px;
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    font-size: 30px;
+    line-height: 1;
+    color: var(--ink);
+  }
+  .stat-card svg { display: block; width: 100%; height: auto; overflow: visible; }
+  .stat-card .stat-axis { display: flex; justify-content: space-between; margin-top: 6px; font-size: 10.5px; }
+  .stat-card { --stat: var(--teal); }
+  .stat-card[data-stat="stars"] { --stat: var(--amber); }
+  .stat-line { fill: none; stroke: var(--stat); stroke-width: 1.75; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+  .stat-area { fill: var(--stat); fill-opacity: 0.12; stroke: none; }
+  .stat-dot { fill: var(--stat); }
+  .hero p.stats-note { max-width: none; margin: 10px 0 0; font-size: 10.5px; line-height: 1.5; color: var(--ink-faint); }
+  @media (max-width: 560px) { .stat-cards { grid-template-columns: 1fr; } }
+
   /* ---- hero image ---- */
   .shot {
     margin-top: 44px;
@@ -617,6 +672,24 @@
       <a class="btn btn-secondary" href="#wicky">Meet Wicky</a>
     </div>
     <p class="platform-note">Free and open-source core · Pro adds Wicky, a local AI assistant · macOS on Apple Silicon · Notarized by Apple<span id="download-count" hidden></span></p>
+    <details class="stats" id="wickd-stats" hidden>
+      <summary>Downloads &amp; GitHub stars</summary>
+      <div class="stat-cards">
+        <div class="stat-card" data-stat="downloads">
+          <span class="stat-label">Downloads</span>
+          <span class="stat-total" data-stat-total></span>
+          <svg role="img"></svg>
+          <div class="stat-axis"><span data-stat-from></span><span data-stat-to></span></div>
+        </div>
+        <div class="stat-card" data-stat="stars">
+          <span class="stat-label">GitHub stars</span>
+          <span class="stat-total" data-stat-total></span>
+          <svg role="img"></svg>
+          <div class="stat-axis"><span data-stat-from></span><span data-stat-to></span></div>
+        </div>
+      </div>
+      <p class="stats-note">Running totals, updated daily from GitHub.</p>
+    </details>
 
     <div class="shot">
       <img src="../../assets/img/main_pro_2560.png" alt="wickd DAG with models expanded to their columns and customer_id&#x27;s lineage highlighted from the raw_customers source through to mart_customer_360, with column-level impact below and Wicky, the local AI assistant, answering a question from a warehouse query" width="2560" height="1583" fetchpriority="high">
@@ -954,6 +1027,7 @@
       .catch(function () { /* leave the count hidden */ });
   })();
 </script>
+<script type="module" src="/assets/js/wickd-stats.js"></script>
 <script type="module" src="/assets/js/track.js"></script>
 </body>
 </html>
